@@ -165,6 +165,11 @@ export function init() {
     swap('pendiente', wi);
     return;
   }
+  // Si el login ya vino pre-renderizado en SSR, no repintar innerHTML (0 flash en F5)
+  if (form.dataset.vista === 'login' && form.children.length > 0) {
+    setupFormState('login');
+    return;
+  }
   swap('login');
 }
 

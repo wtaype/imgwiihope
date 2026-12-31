@@ -34,17 +34,10 @@
   box-shadow: var(--shadow-card);
   overflow: hidden;
   padding: 2rem 2rem 1.75rem;
-  animation: liEntrar 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  transition: max-width var(--tr_f);
 }
 
 .wilg_card.modo-registro {
   max-width: 560px;
-}
-
-@keyframes liEntrar {
-  from { opacity: 0; transform: translateY(12px) scale(0.985); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .wilg_brand_top {
