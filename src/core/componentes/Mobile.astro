@@ -1,0 +1,62 @@
+---
+// src/core/componentes/Mobile.astro
+// Navegación móvil (<= 500px): Cabecera compacta + Dock inferior persistentes
+import wii from '@wii';
+import { configurar, esRutaActiva, RUTAS } from '@semillas';
+
+const currentPath = Astro.url.pathname;
+const itemsNav = configurar.navegacion;
+---
+
+<header class="kw-mob-head" id="kwMobHead" transition:persist="kw-mob-head" aria-label="Barra superior móvil">
+  <a href={RUTAS.horarios} class="kw-brand" data-nav-link data-astro-prefetch="hover">
+    <span class="kw-brand-logo">
+      <img src="/repowii/logo.jpg" alt={wii.app} class="kw-brand-img" />
+    </span>
+    <span class="kw-brand-text">Kids<span>Wii</span></span>
+  </a>
+
+  <div class="kw-mob-actions">
+    <button type="button" class="kw-ico-btn" data-action="toggle-tema" aria-label="Cambiar tema" title="Cambiar tema">
+      <i class="fa-solid fa-moon" data-tema-ico aria-hidden="true"></i>
+    </button>
+    <a
+      href={RUTAS.oracion}
+      class:list={['kw-ico-btn', { 'is-active': esRutaActiva(RUTAS.oracion, currentPath) }]}
+      data-nav-link
+      data-astro-prefetch="hover"
+      aria-label="Oración"
+      title="Muro de oración y promesas"
+    >
+      <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
+    </a>
+    <a
+      href={RUTAS.ajustes}
+      class:list={['kw-ico-btn', { 'is-active': esRutaActiva(RUTAS.ajustes, currentPath) }]}
+      data-nav-link
+      data-astro-prefetch="hover"
+      aria-label="Ajustes"
+      title="Ajustes"
+    >
+      <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+    </a>
+  </div>
+</header>
+
+<nav class="kw-mob-nav" id="kwMobNav" transition:persist="kw-mob-nav" aria-label="Navegación móvil inferior">
+  {itemsNav.map((item) => {
+    const isActive = esRutaActiva(item.href, currentPath);
+    return (
+      <a
+        href={item.href}
+        class:list={['kw-mob-btn', { 'is-active': isActive }]}
+        data-nav-link
+        data-astro-prefetch="hover"
+        title={item.label}
+      >
+        <i class:list={['fa-solid', item.icono]} aria-hidden="true"></i>
+        <span>{item.short}</span>
+      </a>
+    );
+  })}
+</nav>
