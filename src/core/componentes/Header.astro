@@ -1,0 +1,92 @@
+---
+// src/core/componentes/Header.astro
+// Barra superior compartida de ImgWii (diseño aprobado 14.astro v2.3)
+import { configurar, RUTAS } from '@semillas';
+
+interface Props {
+  modulo?: string;
+}
+
+const { modulo = 'panel' } = Astro.props;
+const mediaHost = configurar.mediaUrl.replace(/^https?:\/\//, '');
+---
+
+<header class="iw-topbar">
+  <div class="iw-wrap iw-topbar-in">
+    <a href={RUTAS.panel} class="iw-brand" id="iwBtnBrand">
+      <span class="iw-mark" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+      <span class="iw-brand-txt">
+        <strong>{configurar.app}</strong>
+        <small>{mediaHost}</small>
+      </span>
+    </a>
+
+    {modulo === 'panel' && (
+      <label class="iw-search" for="iwInpQ">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="iwInpQ"
+          placeholder="Buscar archivo o carpeta…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd>/</kbd>
+        <button type="button" class="iw-clear is-hidden" id="iwBtnQX" aria-label="Limpiar búsqueda">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </label>
+    )}
+
+    <div class="iw-top-acts">
+      {modulo === 'panel' && (
+        <span class="iw-status-pill" title="Bucket público R2">
+          <span class="iw-live-dot" aria-hidden="true"></span>
+          <span id="iwHdrStats">0 archivos · 0 B</span>
+        </span>
+      )}
+
+      <button type="button" class="iw-theme-btn" data-act="tema" aria-label="Cambiar tema" title="Cambiar tema">
+        <i class="fa-solid fa-moon" data-tema-ico aria-hidden="true"></i>
+        <span data-tema-lbl>Luz</span>
+      </button>
+
+      {modulo === 'panel' && (
+        <button type="button" class="iw-btn-pri iw-up-mob" id="iwBtnUpTop" aria-label="Subir archivo">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+      )}
+
+      <div class="iw-user-wrap">
+        <button type="button" class="iw-user-pill" id="iwBtnUser" aria-haspopup="menu" aria-expanded="false" title="Tu cuenta">
+          <span class="iw-avatar" data-user-ava aria-hidden="true">W</span>
+          <span class="iw-user-name" data-user-nombre>Usuario</span>
+        </button>
+        <div class="iw-user-pop is-hidden" id="iwUserPop" role="menu">
+          <div class="iw-up-hd">
+            <span class="iw-avatar is-sm" data-user-ava aria-hidden="true">W</span>
+            <div>
+              <strong data-user-full>Usuario</strong>
+              <small data-user-meta>@usuario · rol</small>
+            </div>
+          </div>
+          {modulo === 'panel' && (
+            <button type="button" class="iw-up-item" id="iwBtnSyncPop" role="menuitem">
+              <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+              <span>Sincronizar R2</span>
+            </button>
+          )}
+          <button type="button" class="iw-up-item is-out" data-act="salir" role="menuitem">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="iw-logout-btn" data-act="salir" aria-label="Salir" title="Salir">
+        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+        <span>Salir</span>
+      </button>
+    </div>
+  </div>
+</header>

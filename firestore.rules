@@ -1,9 +1,34 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+    function conAuth()    { return request.auth != null; }
+    function esDueno(uid) { return conAuth() && request.auth.uid == uid; }
+    function esActivo()   {
+      return conAuth()
+        && exists(/databases/$(database)/documents/smiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/smiles/$(request.auth.uid)).data.estado == 'activo';
     }
+
+    // 1. Perfiles (rol único 'smile' · alta siempre estado 'pendiente', se activa desde Console)
+    match /smiles/{uid} {
+      allow get:    if esDueno(uid);
+      allow list:   if request.query.limit == 1;
+      allow create: if esDueno(uid)
+                    && request.resource.data.uid == uid
+                    && request.resource.data.rol == 'smile'
+                    && request.resource.data.estado == 'pendiente';
+      allow update: if esDueno(uid)
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.rol == resource.data.rol
+                    && request.resource.data.estado == resource.data.estado;
+      allow delete: if false;
+    }
+
+    // 2. Archivos por usuario (1 doc por uid · map 'items' + 'carpetas' · solo estado 'activo')
+    match /archivos/{uid} {
+      allow read, write: if esDueno(uid) && esActivo();
+    }
+
+    match /{document=**} { allow read, write: if false; }
   }
 }

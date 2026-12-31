@@ -1,0 +1,109 @@
+---
+// src/feature/archivos/componentes/PanelIzquierdo.astro
+// Columna izquierda sticky: CastorSvg + Saludar(nombre) + dropzone + inspector + cuota R2
+import CastorSvg from '@componentes/CastorSvg.astro';
+---
+
+<aside class="iw-aside" aria-label="Bienvenida, subida e inspector">
+  <div class="iw-card iw-drop" id="iwDropzone" role="button" tabindex="0" aria-label="Arrastrar o elegir archivos">
+    <CastorSvg />
+    <h2 id="iwGreetTxt" data-user-saludo>¡Hola!</h2>
+    <p>Suelta un archivo o pega <kbd>Ctrl+V</kbd></p>
+
+    <div class="iw-drop-ctrls">
+      <select id="iwUpDest" class="iw-select is-sm" aria-label="Carpeta destino"></select>
+      <button type="button" class="iw-btn-pri is-sm" id="iwBtnPick">
+        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+        <span>Subir</span>
+      </button>
+    </div>
+
+    <div class="iw-up-prog is-hidden" id="iwUpProg" role="status" aria-live="polite">
+      <div class="iw-up-prog-top">
+        <span id="iwUpProgLbl">Subiendo…</span>
+        <b id="iwUpProgPct">0%</b>
+      </div>
+      <div class="iw-meter-track"><span id="iwUpProgBar"></span></div>
+    </div>
+  </div>
+
+  <div class="iw-card iw-insp" id="iwInspCard">
+    <div class="iw-insp-empty is-hidden" id="iwInspEmpty">
+      <i class="fa-regular fa-image" aria-hidden="true"></i>
+      <p>Toca un archivo para verlo aquí</p>
+    </div>
+
+    <div class="iw-insp-content" id="iwInspBody">
+      <div class="iw-insp-hd">
+        <span class="iw-badge" id="iwInBadge">Imagen</span>
+        <div class="iw-insp-nav">
+          <button type="button" class="iw-ico-btn is-xs" id="iwBtnInZoom" title="Ampliar en galería" aria-label="Ampliar imagen">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="iw-ico-btn is-xs" id="iwBtnInPrev" title="Anterior (↑)" aria-label="Anterior">
+            <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="iw-ico-btn is-xs" id="iwBtnInNext" title="Siguiente (↓)" aria-label="Siguiente">
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="iw-preview is-soft" id="iwInPrevBox">
+        <div id="iwInMedia" class="iw-media"></div>
+        <div class="iw-bg-switch" id="iwInBgSwitch">
+          <button type="button" class="is-active" data-pbg="soft">Claro</button>
+          <button type="button" data-pbg="checker">Transp.</button>
+          <button type="button" data-pbg="dark">Oscuro</button>
+        </div>
+      </div>
+
+      <div class="iw-copy-block">
+        <div class="iw-snip-tabs" id="iwInSnipTabs">
+          <button type="button" class="is-active" data-dfmt="url">URL</button>
+          <button type="button" data-dfmt="md">MD</button>
+          <button type="button" data-dfmt="html">HTML</button>
+        </div>
+        <div class="iw-copy-box">
+          <input type="text" id="iwInUrlInp" readonly aria-label="Enlace para copiar" title="Clic para copiar" />
+          <button type="button" class="iw-btn-pri is-sm" id="iwBtnInCopy" title="Copiar">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <form class="iw-edit-form" id="iwFrmEdit" novalidate>
+        <input type="text" id="iwEdName" class="iw-inp" aria-label="Nombre de archivo" placeholder="nombre.webp" required />
+        <div class="iw-edit-row">
+          <select id="iwEdFolder" class="iw-select is-sm" aria-label="Carpeta"></select>
+          <button type="submit" class="iw-btn-soft is-sm" title="Guardar cambios">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="iw-insp-meta" id="iwInMeta"></div>
+
+      <div class="iw-insp-ft">
+        <a href="#" target="_blank" rel="noopener" class="iw-btn-soft is-sm" id="iwBtnInOpen">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Abrir
+        </a>
+        <a href="#" download class="iw-btn-soft is-sm" id="iwBtnInDl">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Bajar
+        </a>
+        <button type="button" class="iw-btn-del is-sm" id="iwBtnInDel" aria-label="Eliminar archivo">
+          <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="iw-card iw-quota">
+    <div class="iw-quota-top">
+      <span><i class="fa-solid fa-hard-drive" aria-hidden="true"></i> Espacio R2</span>
+      <b id="iwStBytes">0 MB / 10 GB</b>
+    </div>
+    <div class="iw-meter-track"><span id="iwStMeterBar"></span></div>
+    <div class="iw-quota-mini" id="iwStMini"></div>
+  </div>
+</aside>

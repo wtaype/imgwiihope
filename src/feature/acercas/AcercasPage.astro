@@ -1,0 +1,26 @@
+---
+// src/feature/acercas/AcercasPage.astro
+import NotFound from './secciones/NotFound.astro';
+import Terminos from './secciones/Terminos.astro';
+import Privacidad from './secciones/Privacidad.astro';
+
+interface Props {
+  seccion?: '404' | 'terminos' | 'privacidad';
+}
+
+const { seccion = '404' } = Astro.props;
+---
+
+<section class="ac-wrap">
+  <button type="button" class="iw-ico-btn ac-tema" data-act="tema" aria-label="Cambiar tema">
+    <i class="fa-solid fa-moon" data-tema-ico aria-hidden="true"></i>
+  </button>
+
+  {seccion === 'terminos' ? (
+    <Terminos />
+  ) : seccion === 'privacidad' ? (
+    <Privacidad />
+  ) : (
+    <NotFound />
+  )}
+</section>

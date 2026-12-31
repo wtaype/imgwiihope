@@ -1,0 +1,73 @@
+---
+// src/pages/[...ruta].astro
+// Torre de control única de ImgWii: mapa declarativo de rutas + CSS/JS lazy (0 texto visual aquí)
+import Principal from '@layouts/Principal.astro';
+import AuthPage from '@feature/auth/AuthPage.astro';
+import ArchivosPage from '@feature/archivos/ArchivosPage.astro';
+import AcercasPage from '@feature/acercas/AcercasPage.astro';
+import { configurar, RUTAS, TITULOS_PAGINA, DESCRIPCIONES_PAGINA } from '@semillas';
+
+import authCss from '@feature/auth/auth.css?inline';
+import archivosCss from '@feature/archivos/archivos.css?inline';
+import acercasCss from '@feature/acercas/acercas.css?inline';
+
+const MODULOS = [
+  { id: 'auth',       ruta: RUTAS.auth,       page: AuthPage,     css: authCss,     guard: 'guest' as const, shell: false, js: 'auth' },
+  { id: 'panel',      ruta: RUTAS.panel,      page: ArchivosPage, css: archivosCss, guard: 'auth'  as const, shell: true,  js: 'archivos' },
+  { id: 'terminos',   ruta: RUTAS.terminos,   page: AcercasPage,  css: acercasCss,  guard: 'none'  as const, shell: false, js: '' },
+  { id: 'privacidad', ruta: RUTAS.privacidad, page: AcercasPage,  css: acercasCss,  guard: 'none'  as const, shell: false, js: '' },
+  { id: '404',        ruta: RUTAS.notFound,   page: AcercasPage,  css: acercasCss,  guard: 'none'  as const, shell: false, js: '' }
+] as const;
+
+export function getStaticPaths() {
+  return [
+    { params: { ruta: RUTAS.auth.replace(/^\//, '') || undefined }, props: { modulo: 'auth' } },
+    { params: { ruta: RUTAS.panel.replace(/^\//, '') }, props: { modulo: 'panel' } },
+    { params: { ruta: RUTAS.terminos.replace(/^\//, '') }, props: { modulo: 'terminos' } },
+    { params: { ruta: RUTAS.privacidad.replace(/^\//, '') }, props: { modulo: 'privacidad' } },
+    { params: { ruta: RUTAS.notFound.replace(/^\//, '') }, props: { modulo: '404' } }
+  ];
+}
+
+const { modulo } = Astro.props;
+const entry = MODULOS.find((m) => m.id === modulo) || MODULOS[0];
+const Page = entry.page;
+const titulo = `${configurar.app} · ${(TITULOS_PAGINA as Record<string, string>)[entry.id] || entry.id}`;
+const descripcion = (DESCRIPCIONES_PAGINA as Record<string, string>)[entry.id] || configurar.slogan;
+---
+
+<Principal
+  titulo={titulo}
+  descripcion={descripcion}
+  modulo={entry.id}
+  moduloCss={entry.css}
+  guardMode={entry.guard}
+  showShell={entry.shell}
+>
+  <div id="iwModuloRoot" data-js={entry.js} style="display:contents">
+    <Page seccion={entry.id as any} />
+  </div>
+
+  <script>
+    const scripts = import.meta.glob('../feature/*/*.js');
+    const cargarModulo = async () => {
+      const root = document.getElementById('iwModuloRoot');
+      const key = root?.dataset.js;
+      const ruta = key ? `../feature/${key}/${key}.js` : '';
+      if (!root || !ruta || !scripts[ruta] || root.dataset.loaded === '1') return;
+      root.dataset.loaded = '1';
+      if (typeof (window as any).__iwCleanup === 'function') {
+        try { (window as any).__iwCleanup(); } catch {}
+        (window as any).__iwCleanup = null;
+      }
+      const mod: any = await scripts[ruta]();
+      const fn = typeof mod?.init === 'function' ? mod.init : mod?.default?.init;
+      if (typeof fn === 'function') {
+        const cleanup = await fn();
+        if (typeof cleanup === 'function') (window as any).__iwCleanup = cleanup;
+      }
+    };
+    document.addEventListener('astro:page-load', cargarModulo);
+    if (document.readyState === 'complete') cargarModulo();
+  </script>
+</Principal>

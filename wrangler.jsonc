@@ -2,9 +2,24 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "imgwiihope",
   "compatibility_date": "2026-10-28",
+  "main": "worker.js",
   "keep_vars": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
-  }
+  },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "imgwiihope",
+    "FIREBASE_PROJECT_NUMBER": "704987034590",
+    "MEDIA_PUBLIC_URL": "https://media.wiihope.com"
+  },
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_PUB",
+      "bucket_name": "media-wiihope",
+      "remote": true
+    }
+  ]
 }

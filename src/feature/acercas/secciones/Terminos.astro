@@ -1,0 +1,44 @@
+---
+// src/feature/acercas/secciones/Terminos.astro
+import { configurar, RUTAS } from '@semillas';
+---
+
+<article class="ac-card">
+  <header class="ac-head">
+    <h1>Términos y Condiciones</h1>
+    <small>{configurar.app} · Última actualización: diciembre 2026</small>
+  </header>
+
+  <div class="ac-body">
+    <p>
+      <b>{configurar.app}</b> ({configurar.linkweb.replace(/\/$/, '')}) es un espacio privado para almacenar y compartir
+      archivos multimedia servidos desde <b>media.wiihope.com</b>.
+    </p>
+
+    <h2>1. Acceso y aprobación de cuentas</h2>
+    <ul>
+      <li>Toda cuenta nueva se crea con rol <b>smile</b> y estado <b>pendiente</b> hasta ser activada por el propietario.</li>
+      <li>Solo cuentas con estado <b>activo</b> pueden subir, renombrar o eliminar archivos.</li>
+    </ul>
+
+    <h2>2. Uso responsable del almacenamiento</h2>
+    <ul>
+      <li>Está prohibido subir contenido ilegal, malicioso o que vulnere derechos de terceros.</li>
+      <li>Los archivos alojados en el bucket público tienen enlaces accesibles públicamente mediante HTTPS.</li>
+    </ul>
+
+    <h2>3. Disponibilidad y cambios</h2>
+    <p>
+      El administrador puede suspender cuentas, depurar archivos inactivos o actualizar estos términos en cualquier momento
+      para cuidar la seguridad y el límite gratuito del servicio.
+    </p>
+  </div>
+
+  <div class="ac-actions">
+    <a href={RUTAS.auth} class="iw-btn iw-btn-pri">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Volver al inicio</span>
+    </a>
+    <a href="/privacidad" class="iw-btn iw-btn-soft">Ver privacidad</a>
+  </div>
+</article>

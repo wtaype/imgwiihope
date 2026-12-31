@@ -1,0 +1,30 @@
+---
+// src/core/componentes/Sidebar.astro
+// Navegación modular escalable (apagada en v1 con configurar.mostrarSidebar = false para mantener full-width)
+import { NAVEGACION_PANEL, normalizarRuta } from '@semillas';
+
+interface Props {
+  moduloActivo?: string;
+}
+
+const { moduloActivo = 'panel' } = Astro.props;
+const rutaActual = normalizarRuta(Astro.url.pathname || '/panel');
+---
+
+<aside class="iw-sidebar" id="iwSidebar" aria-label="Navegación principal">
+  <nav class="iw-side-nav">
+    {NAVEGACION_PANEL.map((item) => {
+      const activo = moduloActivo === item.id || rutaActual === normalizarRuta(item.href);
+      return (
+        <a
+          href={item.href}
+          class={`iw-side-item${activo ? ' is-active' : ''}`}
+          aria-current={activo ? 'page' : undefined}
+        >
+          <i class={item.icono} aria-hidden="true"></i>
+          <span>{item.label}</span>
+        </a>
+      );
+    })}
+  </nav>
+</aside>

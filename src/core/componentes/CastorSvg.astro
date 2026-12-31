@@ -1,0 +1,47 @@
+---
+// src/core/componentes/CastorSvg.astro
+// Mascota castor gordito feliz con colita y patita animadas (reutilizado en Auth, Panel y 404)
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+const { size = 'md', className = '' } = Astro.props;
+const sizeCls = size === 'md' ? '' : `is-${size}`;
+---
+
+<svg
+  class={`iw-beaver ${sizeCls} ${className}`.trim()}
+  viewBox="0 0 132 104"
+  fill="none"
+  aria-hidden="true"
+>
+  <g class="bv-spark" fill="#fbbf24">
+    <path d="M16 12l1.6 4.4L22 18l-4.4 1.6L16 24l-1.6-4.4L10 18l4.4-1.6L16 12Z" />
+  </g>
+  <g class="bv-tail">
+    <ellipse cx="105" cy="76" rx="18" ry="10.5" transform="rotate(-14 105 76)" class="bv-tail-fill" />
+    <path d="M94 74l18-5M96 80l18-5M101 69l6 13M109 67l6 13" stroke="rgba(45,22,8,0.28)" stroke-width="1.4" stroke-linecap="round" />
+  </g>
+  <circle cx="38" cy="26" r="10.5" class="bv-fur-dk" />
+  <circle cx="82" cy="26" r="10.5" class="bv-fur-dk" />
+  <circle cx="38" cy="26" r="5.5" class="bv-ear-in" />
+  <circle cx="82" cy="26" r="5.5" class="bv-ear-in" />
+  <g class="bv-paw">
+    <ellipse cx="24" cy="68" rx="8.5" ry="11" transform="rotate(24 24 68)" class="bv-fur-dk" />
+  </g>
+  <ellipse cx="60" cy="76" rx="34" ry="23" class="bv-fur" />
+  <ellipse cx="60" cy="80" rx="22" ry="15" class="bv-belly" />
+  <ellipse cx="60" cy="49" rx="33" ry="27" class="bv-fur" />
+  <ellipse cx="60" cy="59" rx="17" ry="11.5" class="bv-belly" />
+  <path d="M41.5 46.5c2-3.4 5.8-3.4 7.8 0" stroke="#2d1608" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M70.7 46.5c2-3.4 5.8-3.4 7.8 0" stroke="#2d1608" stroke-width="2.8" stroke-linecap="round" />
+  <circle cx="35" cy="55.5" r="5" class="bv-cheek" />
+  <circle cx="85" cy="55.5" r="5" class="bv-cheek" />
+  <rect x="55" y="61" width="4.6" height="6.2" rx="1.6" fill="#ffffff" stroke="#d6c5b3" stroke-width="0.8" />
+  <rect x="60.4" y="61" width="4.6" height="6.2" rx="1.6" fill="#ffffff" stroke="#d6c5b3" stroke-width="0.8" />
+  <ellipse cx="60" cy="53" rx="5.2" ry="3.7" class="bv-nose" />
+  <path d="M51 58.2c2.8 4 15.2 4 18 0" stroke="#2d1608" stroke-width="2.2" stroke-linecap="round" />
+  <ellipse cx="45" cy="96" rx="9" ry="4.8" class="bv-fur-dk" />
+  <ellipse cx="75" cy="96" rx="9" ry="4.8" class="bv-fur-dk" />
+</svg>

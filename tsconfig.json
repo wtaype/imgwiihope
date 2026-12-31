@@ -1,5 +1,20 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@wii": ["./src/wii.js"],
+      "@core/*": ["./src/core/*"],
+      "@servicios/*": ["./src/core/servicios/*"],
+      "@componentes/*": ["./src/core/componentes/*"],
+      "@layouts/*": ["./src/core/layouts/*"],
+      "@wicss/*": ["./src/core/wicss/*"],
+      "@widev/*": ["./src/core/widev/*"],
+      "@semillas": ["./src/semillas/configurar.js"],
+      "@semillas/*": ["./src/semillas/*"],
+      "@feature/*": ["./src/feature/*"]
+    }
+  },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist", "node_modules", ".wrangler"]
 }

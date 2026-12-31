@@ -1,0 +1,42 @@
+---
+// src/feature/archivos/componentes/ModalCarpeta.astro
+// Modal minimalista para crear nueva carpeta virtual + barra flotante de selección masiva
+import { configurar } from '@semillas';
+
+const mediaHost = configurar.mediaUrl.replace(/^https?:\/\//, '');
+---
+
+<div class="iw-bulk is-hidden" id="iwBulkBar" role="region" aria-label="Acciones en lote">
+  <span class="iw-bulk-cnt"><b id="iwBulkCnt">0</b> elegidos</span>
+  <span class="iw-bulk-div" aria-hidden="true"></span>
+  <button type="button" class="iw-bulk-btn is-pri" id="iwBtnBulkUrls">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> Links
+  </button>
+  <button type="button" class="iw-bulk-btn" id="iwBtnBulkMd">MD</button>
+  <button type="button" class="iw-bulk-btn is-del" id="iwBtnBulkDel" aria-label="Eliminar seleccionados">
+    <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="iw-bulk-btn is-x" id="iwBtnBulkOff" aria-label="Cancelar">
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+</div>
+
+<div class="iw-modal is-hidden" id="iwMFolder" role="dialog" aria-modal="true" aria-label="Nueva carpeta">
+  <div class="iw-m-bg" data-close-m></div>
+  <form class="iw-m-card" id="iwFrmFolder" novalidate>
+    <header class="iw-m-hd">
+      <h2>Nueva carpeta</h2>
+      <button type="button" class="iw-ico-btn is-sm" data-close-m aria-label="Cerrar">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="iw-m-body">
+      <input type="text" id="iwInpNewF" class="iw-inp" placeholder="ej. kidwii/banners" maxlength="44" autocomplete="off" required />
+      <small class="iw-m-preview">{mediaHost}/<b id="iwFUrlPrev">...</b></small>
+    </div>
+    <footer class="iw-m-ft">
+      <button type="button" class="iw-btn-soft is-sm" data-close-m>Cancelar</button>
+      <button type="submit" class="iw-btn-pri is-sm">Crear</button>
+    </footer>
+  </form>
+</div>

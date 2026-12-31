@@ -1,0 +1,44 @@
+---
+// src/feature/acercas/secciones/Privacidad.astro
+import { configurar, RUTAS } from '@semillas';
+---
+
+<article class="ac-card">
+  <header class="ac-head">
+    <h1>Política de Privacidad</h1>
+    <small>{configurar.app} · Última actualización: diciembre 2026</small>
+  </header>
+
+  <div class="ac-body">
+    <p>
+      Respetamos tu privacidad. <b>{configurar.app}</b> solo solicita los datos mínimos necesarios para autenticar tu cuenta
+      y gestionar tus archivos en Cloudflare R2.
+    </p>
+
+    <h2>1. Datos que guardamos</h2>
+    <ul>
+      <li><b>Cuenta:</b> correo electrónico, nombre, apellidos, usuario y foto de perfil (si usas Google SSO).</li>
+      <li><b>Almacenamiento local:</b> tu preferencia de tema (<code>witema</code>) y sesión local (<code>wismile</code>).</li>
+    </ul>
+
+    <h2>2. Proveedores utilizados</h2>
+    <ul>
+      <li><b>Firebase Auth y Firestore</b> (Google) para autenticación segura y verificación de permisos.</li>
+      <li><b>Cloudflare Workers y R2</b> para el alojamiento de la web y los archivos en <b>media.wiihope.com</b>.</li>
+    </ul>
+
+    <h2>3. Seguridad</h2>
+    <p>
+      No vendemos ni compartimos tus datos personales. Puedes cerrar sesión en cualquier momento para borrar tu sesión local
+      y solicitar la eliminación de tu cuenta al administrador del proyecto.
+    </p>
+  </div>
+
+  <div class="ac-actions">
+    <a href={RUTAS.auth} class="iw-btn iw-btn-pri">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Volver al inicio</span>
+    </a>
+    <a href="/terminos" class="iw-btn iw-btn-soft">Ver términos</a>
+  </div>
+</article>

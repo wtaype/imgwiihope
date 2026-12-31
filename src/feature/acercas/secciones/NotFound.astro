@@ -1,0 +1,22 @@
+---
+// src/feature/acercas/secciones/NotFound.astro
+import CastorSvg from '@componentes/CastorSvg.astro';
+import { RUTAS } from '@semillas';
+---
+
+<div class="ac-card is-compact">
+  <CastorSvg size="lg" />
+  <span class="ac-code">404</span>
+  <h1>Esta página no existe</h1>
+  <p>Parece que el enlace cambió o fue eliminado. Regresa al inicio para continuar en ImgWii.</p>
+  <div class="ac-actions">
+    <a href={RUTAS.auth} class="iw-btn iw-btn-pri">
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <span>Ir al inicio</span>
+    </a>
+    <a href={RUTAS.panel} class="iw-btn iw-btn-soft">
+      <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+      <span>Abrir panel</span>
+    </a>
+  </div>
+</div>

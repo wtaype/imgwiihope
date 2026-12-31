@@ -1,0 +1,90 @@
+---
+// src/feature/archivos/componentes/TablaArchivos.astro
+// Columna derecha full width: tabs carpetas + toolbar + tabla limpia (sin columna Carpeta) + footer
+import { configurar } from '@semillas';
+
+const mediaHost = configurar.mediaUrl.replace(/^https?:\/\//, '');
+---
+
+<section class="iw-surface" aria-label="Lista de archivos">
+  <div class="iw-tabs-row">
+    <div class="iw-folder-tabs" id="iwFolderTabs" role="tablist" aria-label="Carpetas"></div>
+    <button type="button" class="iw-add-folder" id="iwBtnNewFolder">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      <span>Carpeta</span>
+    </button>
+    <span class="iw-tabs-info" id="iwTabsInfo">0 carpetas</span>
+  </div>
+
+  <div class="iw-toolbar">
+    <div class="iw-type-seg" id="iwTypeTabs" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="is-active" data-type="all">Todo <b id="iwCAll">0</b></button>
+      <button type="button" data-type="image">Imágenes <b id="iwCImg">0</b></button>
+      <button type="button" data-type="video">Videos <b id="iwCVid">0</b></button>
+      <button type="button" data-type="audio">Audios <b id="iwCAud">0</b></button>
+      <button type="button" data-type="doc">PDF <b id="iwCDoc">0</b></button>
+    </div>
+
+    <div class="iw-tb-right">
+      <select id="iwSelCopyFmt" class="iw-select is-xs" aria-label="Formato al copiar">
+        <option value="url">Copiar: URL</option>
+        <option value="md">Copiar: MD</option>
+        <option value="html">Copiar: HTML</option>
+      </select>
+
+      <div class="iw-view-seg" role="group" aria-label="Modo de vista">
+        <button type="button" class="is-active" data-view="table" title="Tabla" aria-label="Vista tabla">
+          <i class="fa-solid fa-table-list" aria-hidden="true"></i>
+        </button>
+        <button type="button" data-view="grid" title="Cuadrícula" aria-label="Vista cuadrícula">
+          <i class="fa-solid fa-grip" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="iw-table-wrap" id="iwTableWrap">
+    <table class="iw-table">
+      <thead>
+        <tr>
+          <th class="col-chk">
+            <input type="checkbox" class="iw-chk" id="iwChkAll" aria-label="Seleccionar todos" />
+          </th>
+          <th class="col-file">
+            <button type="button" class="iw-sort" data-sort="name">Archivo <i class="fa-solid fa-sort" aria-hidden="true"></i></button>
+          </th>
+          <th class="col-link">Enlace público</th>
+          <th class="col-type">Tipo</th>
+          <th class="col-size">
+            <button type="button" class="iw-sort" data-sort="size">Peso <i class="fa-solid fa-sort" aria-hidden="true"></i></button>
+          </th>
+          <th class="col-date">
+            <button type="button" class="iw-sort" data-sort="date">Fecha <i class="fa-solid fa-sort" aria-hidden="true"></i></button>
+          </th>
+          <th class="col-acts">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="iwTbody"></tbody>
+    </table>
+  </div>
+
+  <div class="iw-grid is-hidden" id="iwGrid"></div>
+
+  <div class="iw-empty is-hidden" id="iwEmpty">
+    <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+    <h2>Sin archivos aquí</h2>
+    <p>Cambia el filtro o suelta un archivo para empezar.</p>
+    <button type="button" class="iw-btn-soft is-sm" id="iwBtnReset">Ver todo</button>
+  </div>
+
+  <footer class="iw-table-foot">
+    <span class="iw-foot-l" id="iwFootCount">0 archivos</span>
+    <span class="iw-hint-kbd"><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>/</kbd> buscar · <kbd>U</kbd> subir · <kbd>Ctrl+V</kbd> pegar</span>
+    <div class="iw-foot-r">
+      <button type="button" class="iw-foot-btn" id="iwBtnFootSync">
+        <i class="fa-solid fa-rotate" aria-hidden="true"></i> Sincronizar R2
+      </button>
+      <span class="iw-foot-sig">{configurar.app} · {mediaHost}</span>
+    </div>
+  </footer>
+</section>

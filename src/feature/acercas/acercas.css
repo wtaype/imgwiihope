@@ -1,0 +1,129 @@
+/* ==========================================================================
+   ACERCAS.CSS — Páginas informativas y 404 (100% variables witema.css)
+   ========================================================================== */
+
+.ac-wrap {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 48px;
+  position: relative;
+  background:
+    radial-gradient(640px circle at 18% 0%, var(--color-primary-light), transparent 62%),
+    radial-gradient(520px circle at 85% 100%, var(--badge-green-bg), transparent 62%),
+    var(--bg);
+}
+
+.ac-tema {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+}
+
+.ac-card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--wb);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ac-card.is-compact {
+  max-width: 460px;
+  align-items: center;
+  text-align: center;
+  padding: 38px 28px;
+}
+
+.ac-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ac-code {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-primary);
+}
+
+.ac-head h1,
+.ac-card.is-compact h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--tx1);
+  margin: 0;
+}
+
+.ac-head small {
+  color: var(--tx3);
+  font-size: 0.8rem;
+}
+
+.ac-card.is-compact p {
+  color: var(--tx2);
+  font-size: 0.9rem;
+  margin: 0;
+  max-width: 340px;
+}
+
+.ac-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--tx2);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.ac-body h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tx1);
+  margin: 6px 0 0;
+}
+
+.ac-body ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ac-body b {
+  color: var(--tx1);
+}
+
+.ac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.ac-card.is-compact .ac-actions {
+  justify-content: center;
+}
+
+@media (max-width: 540px) {
+  .ac-card {
+    padding: 24px 18px;
+  }
+
+  .ac-head h1,
+  .ac-card.is-compact h1 {
+    font-size: 1.3rem;
+  }
+}

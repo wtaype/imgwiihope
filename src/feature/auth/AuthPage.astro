@@ -1,0 +1,30 @@
+---
+// src/feature/auth/AuthPage.astro
+// Vista de entrada (/) inspirada en Seowii + CastorSvg
+import CastorSvg from '@componentes/CastorSvg.astro';
+import { configurar } from '@semillas';
+---
+
+<section class="wilg_page_wrap" aria-label="Acceso a ImgWii">
+  <button type="button" class="iw-ico-btn wilg_tema_btn" data-act="tema" aria-label="Cambiar tema">
+    <i class="fa-solid fa-moon" data-tema-ico aria-hidden="true"></i>
+  </button>
+
+  <div class="wilg_card">
+    <div class="wilg_brand_top">
+      <CastorSvg size="sm" />
+      <div class="wilg_brand_name">
+        Img<span>Wii</span>
+      </div>
+    </div>
+    <form id="liForm" data-vista="login" novalidate></form>
+  </div>
+
+  <footer class="wilg_legal_foot">
+    <a href="/terminos">Términos</a>
+    <span aria-hidden="true">·</span>
+    <a href="/privacidad">Privacidad</a>
+    <span aria-hidden="true">·</span>
+    <span>{configurar.mediaUrl.replace(/^https?:\/\//, '')}</span>
+  </footer>
+</section>

@@ -1,0 +1,15 @@
+---
+// src/core/componentes/Mobile.astro
+// Contenedor bottom-sheet móvil compartido (usado por la vista previa en <= 1020px)
+---
+
+<div class="iw-sheet-bg is-hidden" id="iwSheetBg"></div>
+<div class="iw-sheet is-hidden" id="iwSheet" role="dialog" aria-modal="true" aria-label="Vista previa">
+  <div class="iw-sheet-bar">
+    <span class="iw-sheet-handle" aria-hidden="true"></span>
+    <button type="button" class="iw-ico-btn is-sm" id="iwBtnSheetClose" aria-label="Cerrar">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div id="iwSheetSlot"></div>
+</div>
